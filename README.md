@@ -9,7 +9,7 @@
 > Forked from [walidboulanouar/freefall](https://github.com/walidboulanouar/freefall) under the MIT license. This fork targets macOS 12.3 and later.
 
 <p align="center">
-  <a href="https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml"><img src="https://github.com/walidboulanouar/freefall/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/vinaycse733-ui/freefallOS/actions/workflows/ci.yml"><img src="https://github.com/vinaycse733-ui/freefallOS/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/macOS-12.3%2B-black?logo=apple" alt="macOS 12.3 or later">
 </p>
@@ -24,21 +24,11 @@ Freefall is a voice and screen agent for macOS that works with any model: OpenAI
 
 ## Install
 
-macOS 12.3 or later (Monterey 12.3+, Ventura 13, and newer). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [upstream releases page](https://github.com/walidboulanouar/freefall/releases).
+macOS 12.3 or later (Monterey 12.3+, Ventura 13, and newer). The fork's [releases page](https://github.com/vinaycse733-ui/freefallOS/releases) is where published builds will appear; there are no fork binaries published yet. A `v*` tag builds a draft release for review, which a maintainer must publish.
 
-The prebuilt DMG and one-line installer above are still published by upstream and require macOS 14 or later. To use this fork on macOS 12.3 or 13, build it from source below.
+The in-app updater remains disabled until this fork has an update-signing public key. Until then, download any published build manually from the releases page, or build from source below. The upstream prebuilt DMG is not compatible with macOS 12 or 13.
 
-<p>
-  <a href="https://github.com/walidboulanouar/freefall/releases/latest/download/Freefall-macOS.dmg"><img src="https://img.shields.io/badge/Download-Freefall%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download Freefall for macOS (DMG)"></a>
-</p>
-
-One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
-
-```bash
-curl -fsSL https://walidboulanouar.github.io/freefall/install.sh | sh
-```
-
-Homebrew is not published yet. Use the one-line installer or the DMG above.
+Homebrew is not published yet.
 
 From source (needs the Command Line Tools, `xcode-select --install`, no Xcode, and Python 3.11+ or [uv](https://docs.astral.sh/uv/)):
 
@@ -48,12 +38,12 @@ make app                      # Python brain in .venv + Freefall.app, one comman
 open app/build/Freefall.app
 ```
 
-**First open of the DMG.** Freefall is not signed with an Apple Developer ID yet, so macOS blocks the first open:
+**First open.** Freefall is not signed with an Apple Developer ID yet, so macOS may block the first open:
 
 1. Drag Freefall to Applications and open it once. macOS says it cannot check it.
 2. Open System Settings > Privacy & Security and click **Open Anyway** (on macOS 14 you can instead right-click the app and choose **Open**).
 
-Once is enough. The one-line installer skips this step: it checks the download against the release's `SHA256SUMS` first and only then clears the quarantine flag on Freefall.app.
+Once is enough.
 
 The app starts its own brain. Onboarding asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), tells you plainly what it will send and to whom (see [What leaves your computer](#what-leaves-your-computer)), then runs a **dry run**: Freefall plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.
 
@@ -478,7 +468,7 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 **The app says it cannot find its brain.** Run `make app` in the Freefall folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** In preview. Freefall runs on macOS 12.3 or later, and v0.2.0 adds a Windows preview (an MSI installer, not signed yet) and a Linux preview (an AppImage for X11 and Wayland), on the [releases page](https://github.com/walidboulanouar/freefall/releases). Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** In preview and not yet released from this fork. Check the [releases page](https://github.com/vinaycse733-ui/freefallOS/releases) for published builds; both platforms still need more testing on real machines.
 
 ## Roadmap
 

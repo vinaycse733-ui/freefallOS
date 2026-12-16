@@ -337,7 +337,9 @@ def test_test_feed_only_on_loopback(base):
 
 
 def test_default_feed_is_github_and_test_env_needs_loopback():
-    assert update.default_feed({}) == Feed()
+    default = update.default_feed({})
+    assert default == Feed()
+    assert default.releases_page == "https://github.com/vinaycse733-ui/freefallOS/releases"
     with pytest.raises(UpdateError):
         update.default_feed({update.TEST_FEED_ENV: "http://example.com:80"})
     f = update.default_feed({update.TEST_FEED_ENV: "http://127.0.0.1:4000"})

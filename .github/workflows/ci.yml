@@ -1,7 +1,8 @@
 # The merge gate. Every pull request and every push to main runs the same
 # checks as `make ci` (CONTRIBUTING.md), one job per part, so each job name is
 # a short, stable required check: lint, schema, python-*, rust-*, linux-e2e,
-# swift, install, gitleaks, audit, workflows, leak-scan, dependency-review.
+# swift, swift-previous-sdk, install, gitleaks, audit, workflows, leak-scan,
+# dependency-review.
 # Read-only token, no secrets, no pull_request_target, actions pinned by commit.
 name: CI
 
@@ -184,6 +185,21 @@ jobs:
           sw_vers
           swift --version
       - name: swift build and swift test
+        run: make ci-swift
+
+  swift-previous-sdk:
+    name: swift-previous-sdk
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          sw_vers
+          swift --version
+      - name: swift build, minimum OS check and swift test
         run: make ci-swift
 
   # A clean Mac, the way a user starts: one command, then the doctor. CI only:

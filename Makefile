@@ -238,7 +238,11 @@ ci-swift-lint:
 
 ci-swift: ci-swift-lint
 	@if [ "$$(uname -s)" = Darwin ]; then \
-		swift build --package-path app && app/scripts/test.sh; \
+		swift build --package-path app && \
+		bin="$$(swift build --package-path app --show-bin-path)/FreefallApp" && \
+		(xcrun vtool -show-build "$$bin" | grep -Eq 'minos[[:space:]]+12\.3' || \
+			{ echo "FreefallApp binary does not target macOS 12.3"; exit 1; }) && \
+		app/scripts/test.sh; \
 	else echo "swift: macOS only, skipped on $$(uname -s)"; fi
 
 ci-security: ci-secrets ci-deps ci-workflows ci-leaks ci-conflicts
